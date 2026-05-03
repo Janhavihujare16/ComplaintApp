@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">ComplaintApp</string>
+    <string name="login">Login</string>
+    <string name="password">Password</string>
+    <string name="email">Email</string>
+
+    <string name="cleanliness">Cleanliness</string>
+    <string name="faculty">Faculty</string>
+    <string name="infrastructure">Infrastructure</string>
+    <string name="others">Others</string>
+
+    <string name="select_complaint_category">Select Complaint Category</string>
+
+    <string name="admin_screen">Admin Screen</string>
+    <string name="admin_dashboard">Admin Dashboard</string>
+
+    <string name="don_t_have_an_account_sign_up">Do not have an account? Sign up</string>
+
+</resources>

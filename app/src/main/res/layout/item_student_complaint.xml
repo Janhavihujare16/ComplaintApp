@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="10dp"
+    android:elevation="6dp"
+    android:background="#FFFFFF">
+
+    <!-- 🎨 Left color bar -->
+    <View
+        android:id="@+id/statusBar"
+        android:layout_width="6dp"
+        android:layout_height="match_parent"
+        android:background="#FF9800" />
+
+    <!-- Content -->
+    <LinearLayout
+        android:orientation="vertical"
+        android:padding="14dp"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/categoryText"
+            android:text="Category"
+            android:textStyle="bold"
+            android:textSize="17sp"
+            android:textColor="#212121"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/complaintText"
+            android:text="Complaint text here..."
+            android:textSize="14sp"
+            android:textColor="#555555"
+            android:layout_marginTop="4dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+    </LinearLayout>
+
+    <!-- 🏷 Status badge -->
+    <TextView
+        android:id="@+id/statusText"
+        android:text="Pending"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:padding="6dp"
+        android:layout_margin="10dp"
+        android:background="#FF9800"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+</LinearLayout>
