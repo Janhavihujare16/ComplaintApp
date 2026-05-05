@@ -15,6 +15,7 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
 import java.util.HashMap;
+import com.google.firebase.auth.FirebaseAuth;
 
 public class ComplaintActivity extends AppCompatActivity {
 
@@ -25,6 +26,7 @@ public class ComplaintActivity extends AppCompatActivity {
 
     Uri imageUri = null;
     String category;
+    String email;
 
     DatabaseReference ref;
 
@@ -35,6 +37,14 @@ public class ComplaintActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_complaint);
+
+        if(FirebaseAuth.getInstance().getCurrentUser()!=null)
+        {
+            email=  FirebaseAuth.getInstance().getCurrentUser().getEmail();
+        } else {
+            email = "";
+        }
+
 
         // 🔹 Bind UI
         categoryText = findViewById(R.id.categoryText);
@@ -124,6 +134,7 @@ public class ComplaintActivity extends AppCompatActivity {
             map.put("category", category);
             map.put("complaint", complaint);
             map.put("status", "Pending");
+            map.put("email",email);
 
             ref.child(id).setValue(map)
                     .addOnSuccessListener(aVoid -> {

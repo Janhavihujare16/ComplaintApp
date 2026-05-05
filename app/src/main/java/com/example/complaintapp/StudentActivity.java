@@ -7,10 +7,12 @@ import android.widget.*;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.*;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+
 
 public class StudentActivity extends AppCompatActivity {
 
@@ -33,21 +35,29 @@ public class StudentActivity extends AppCompatActivity {
         ref.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(DataSnapshot snapshot) {
+                list.clear();
 
-                list.clear(); // IMPORTANT
+                String currentUserEmail = FirebaseAuth.getInstance().getCurrentUser().getEmail();
 
                 for (DataSnapshot data : snapshot.getChildren()) {
 
-                    HashMap<String, String> map = new HashMap<>();
+                    String dbEmail = data.child("email").getValue(String.class);
 
-                    map.put("category", data.child("category").getValue(String.class));
-                    map.put("complaint", data.child("complaint").getValue(String.class));
-                    map.put("status", data.child("status").getValue(String.class));
+                    if (currentUserEmail != null && currentUserEmail.equals(dbEmail)) {
 
-                    list.add(map);
+                        HashMap<String, String> map = new HashMap<>();
+
+                        map.put("category", data.child("category").getValue(String.class));
+                        map.put("complaint", data.child("complaint").getValue(String.class));
+                        map.put("status", data.child("status").getValue(String.class));
+
+                        list.add(map);
+
+                    }
                 }
+                listView.setAdapter(new StudentAdapter()
 
-                listView.setAdapter(new StudentAdapter());
+                );
             }
 
             @Override
